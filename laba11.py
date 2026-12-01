@@ -5,20 +5,20 @@ def f1(a):
     n=len(a)
     if n<2:
         raise ValueError("нужно минимум 2 элемента")
-        x=a[0]
-        y=a[1]
-        if y>x:
-            x,y=y,x
-        for i in range(2,n):
+    x=a[0]
+    y=None
+
+    for i in range(1,n):
             v=a[i]
+
             if v>x:
                 y=x
                 x=v 
-            elif v>y and v!=x:
+            elif v!=x and (y is None or v>y):
                 y=v 
-        if x==y:
+    if x==y:
             raise ValueError("второго по величине элемента нет(все элементы равны)")
-        return y
+    return y
 #список просматривается один раз, ничего не переставляется, память почти не тратится
 
 #2 
